@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#140F1D">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Happy Birthday, Sive Xalabile · A night made just for you, with love from Aya.">
+  <title>Happy Birthday, Sive Xalabile · With Love From Aya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="night is-locked">
+
+  <!-- Thin-stroke icon sprite -->
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M6 6l9 6-9 6zM18 6v12"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M18 6l-9 6 9 6zM6 6v12"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c4 0 6 10 10 10H21M3 17h3.5c1.6 0 2.8-1.4 3.8-3.2M13.7 10.2C14.7 8.4 15.9 7 17.5 7H21M18.5 4.5 21 7l-2.5 2.5M18.5 14.5 21 17l-2.5 2.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h7M18 15.5V6l3 1"/><circle cx="16.5" cy="16.5" r="1.8"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.6 4.9 2.6 6.9 9.5 9.5-6.9 2.6-8.9 4.6-9.5 9.5-.6-4.9-2.6-6.9-9.5-9.5 6.9-2.6 8.9-4.6 9.5-9.5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+  </svg>
+
+  <!-- Ambient layers -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="mist" aria-hidden="true"><span class="mist-a"></span><span class="mist-b"></span><span class="mist-c"></span></div>
+  <canvas class="atmos" id="atmos" aria-hidden="true"></canvas>
+  <div class="progress-bar" aria-hidden="true"><span id="progress"></span></div>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+  <!-- ============ PHASE 1 · THE MIDNIGHT GATE ============ -->
+  <section class="gate" id="gate" aria-label="Birthday entrance">
+    <div class="gate-orbit orbit-1" aria-hidden="true"></div>
+    <div class="gate-orbit orbit-2" aria-hidden="true"></div>
+    <div class="gate-moon" aria-hidden="true"><svg><use href="#i-moon"/></svg></div>
+
+    <div class="gate-card glass" id="gateCard">
+      <p class="eyebrow">A little world, made just for you</p>
+      <div class="gate-mark" aria-hidden="true"><svg><use href="#i-spark"/></svg></div>
+      <p class="script gate-script">happy birthday, my love</p>
+      <h1 class="gate-title">Hey, are<br><em>you Sive?</em></h1>
+      <p class="gate-copy">Your sweet, sensational lover has been keeping something very special just for you.<br>Shall we open it?</p>
+      <button class="btn btn-primary" id="yesBtn" type="button">Yes, that's me <span class="btn-heart">♡</span></button>
+      <p class="gate-foot">FOR SIVE XALABILE &nbsp;·&nbsp; WITH LOVE FROM AYA</p>
+    </div>
+
+    <div class="countdown-card glass" id="countdownCard" hidden>
+      <p class="eyebrow">Waiting for your special moment</p>
+      <p class="script countdown-script">almost your birthday&hellip;</p>
+      <div class="countdown" role="timer" aria-live="off" aria-label="Time until Sive's birthday">
+        <div class="cd-unit"><strong id="cdDays">00</strong><span>Days</span></div><i aria-hidden="true">:</i>
+        <div class="cd-unit"><strong id="cdHours">00</strong><span>Hours</span></div><i aria-hidden="true">:</i>
+        <div class="cd-unit"><strong id="cdMins">00</strong><span>Minutes</span></div><i aria-hidden="true">:</i>
+        <div class="cd-unit"><strong id="cdSecs">00</strong><span>Seconds</span></div>
+      </div>
+      <p class="countdown-sub">When the clock strikes midnight, everything opens just for you.</p>
+      <div class="countdown-meta"><span>FOR SIVE XALABILE</span><span>WITH ALL MY LOVE · AYA</span></div>
+      <p class="countdown-hint">Keep this page close. Your surprise will find you here. ♡</p>
+    </div>
+
+    <button class="preview-trigger" id="previewTrigger" type="button" aria-label="Preview access" aria-expanded="false"><svg><use href="#i-spark"/></svg></button>
+    <form class="preview-panel glass" id="previewPanel" hidden autocomplete="off">
+      <p class="eyebrow">A little early?</p>
+      <p class="preview-label">Enter the preview code</p>
+      <input id="previewCode" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Preview code">
+      <button class="btn btn-primary btn-sm" type="submit">Unlock preview</button>
+      <small id="previewError" aria-live="polite"></small>
+    </form>
+  </section>
+
+  <!-- ============ CINEMATIC OPENING ============ -->
+  <section class="cinema" id="cinema" hidden aria-label="Birthday reveal">
+    <div class="wall-stage"><div class="wall" id="wall"></div></div>
+    <div class="cinema-vignette" aria-hidden="true"></div>
+    <div class="cinema-flash" aria-hidden="true"></div>
+    <div class="cinema-title" id="cinemaTitle" aria-hidden="true">
+      <span class="cinema-time">For Sive</span>
+      <span class="script">happy birthday, my love</span>
+    </div>
+    <button class="skip-btn" id="skipIntro" type="button">Skip <svg><use href="#i-right"/></svg></button>
+
+    <div class="banner" id="banner" role="dialog" aria-labelledby="bannerTitle" aria-hidden="true">
+      <div class="banner-frame">
+        <span class="banner-corner tl"></span><span class="banner-corner tr"></span><span class="banner-corner bl"></span><span class="banner-corner br"></span>
+        <p class="eyebrow">WITH ALL MY LOVE &nbsp;·&nbsp; FROM AYA</p>
+        <span class="banner-monogram" aria-hidden="true">S</span>
+        <p class="script banner-script">it's officially your day, sweetheart</p>
+        <h2 id="bannerTitle">Happy Birthday,<br><em>Sive Xalabile!!!!</em></h2>
+        <p class="banner-copy">Every soft light, every sweet song, every single piece of this was made just to celebrate how deeply adored you are.</p>
+        <button class="btn btn-primary" id="enterWorld" type="button">Come inside, my love <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PHASE 2 · THE BIRTHDAY EXPERIENCE ============ -->
+  <div class="site" id="site" hidden>
+    <header class="nav" id="nav">
+      <a class="brand" href="#top" aria-label="Back to top">S<span>♡</span><small>A</small></a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#celebrate">Wishes</a><a href="#adore">Adore</a><a href="#portraits">Portraits</a><a href="#moments">Moments</a><a href="#letter">Letter</a><a href="#cake">Wish</a>
+      </nav>
+      <span class="nav-mood" id="navMood" aria-live="off"><b id="navMoodNo">01</b><span id="navMoodName">A night made for you</span></span>
+    </header>
+
+    <main id="top">
+      <!-- 01 · The birthday entrance -->
+      <section class="hero" id="hero" data-mood="0">
+        <div class="moon" aria-hidden="true"><span></span></div>
+        <span class="hero-monogram" aria-hidden="true">S</span>
+        <div class="hero-text">
+          <p class="eyebrow hero-in" style="--d:.1s">FOR SIVE XALABILE &nbsp;/&nbsp; FROM AYA</p>
+          <p class="script hero-prelude hero-in" style="--d:.25s">a night made just for you&hellip;</p>
+          <h1 class="hero-title">
+            <span class="line"><span class="hero-in" style="--d:.35s">Happy</span></span>
+            <span class="line"><span class="hero-in" style="--d:.5s">Birthday,</span></span>
+            <span class="line"><em class="hero-in" style="--d:.65s">Sive.</em></span>
+          </h1>
+          <p class="hero-sub hero-in" style="--d:.85s">To the woman who turned my ordinary days golden —<br>so deeply wanted, so endlessly adored.</p>
+          <p class="mood-line hero-in" style="--d:.95s">Midnight violet <i>·</i> Starlight <i>·</i> Velvet <i>·</i> Forever yours</p>
+          <a class="text-link hero-in" style="--d:1.05s" href="#celebrate">Begin the night <svg><use href="#i-down"/></svg></a>
+        </div>
+        <figure class="hero-arch hero-in" style="--d:.5s">
+          <div class="arch-inner">
+            <div class="arch-fallback" aria-hidden="true">
+              <span class="script">Sive Xalabile</span>
+              <small>Happy Birthday, my love</small>
+            </div>
+            <img id="heroPortrait" alt="Regal Baroque Portrait of Sive">
+            <video id="heroClip" muted playsinline loop preload="none" aria-hidden="true"></video>
+          </div>
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200"><defs><path id="badgeCircle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+              <text><textPath href="#badgeCircle">HAPPY BIRTHDAY · SIVE XALABILE · WITH LOVE FROM AYA ·</textPath></text></svg>
+            <span>S</span>
+          </div>
+          <figcaption>my queen · the girl I adore</figcaption>
+        </figure>
+        <div class="hero-foot"><span>01 — THE BIRTHDAY ENTRANCE</span><span>SCROLL SLOWLY ↓</span></div>
+      </section>
+
+      <div class="ribbon" aria-hidden="true"><div class="ribbon-track">
+        <span>SIVE XALABILE</span><i>✦</i><span>HAPPY BIRTHDAY</span><i>✦</i><span>MY LOVE</span><i>✦</i><span>BREATHTAKING</span><i>✦</i><span>SWEET</span><i>✦</i><span>RADIANT</span><i>✦</i><span>GORGEOUS</span><i>✦</i><span>FOREVER ADORED</span><i>✦</i>
+        <span>SIVE XALABILE</span><i>✦</i><span>HAPPY BIRTHDAY</span><i>✦</i><span>MY LOVE</span><i>✦</i><span>BREATHTAKING</span><i>✦</i><span>SWEET</span><i>✦</i><span>RADIANT</span><i>✦</i><span>GORGEOUS</span><i>✦</i><span>FOREVER ADORED</span><i>✦</i>
+      </div></div>
+
+      <!-- Wishes for Sive -->
+      <section class="section" id="celebrate" data-mood="0">
+        <div class="section-index reveal">✦ <span>— ON CELEBRATING YOU</span></div>
+        <div class="section-head reveal">
+          <p class="eyebrow">EVERYTHING I WISH FOR YOUR HEART</p>
+          <h2>All of you,<br><em>celebrated softly.</em></h2>
+          <p>You deserve a life that loves you back as gently and completely as you deserve. If I could wrap the world in a ribbon and place it in your hands, these would be inside.</p>
+        </div>
+        <div class="wish-grid">
+          <article class="wish-card glass reveal">
+            <span class="wish-no">I</span>
+            <h3>A radiant chapter</h3>
+            <p>Mornings that feel warm before your feet even touch the floor, and evenings filled with the softest peace.</p>
+          </article>
+          <article class="wish-card glass reveal">
+            <span class="wish-no">II</span>
+            <h3>Endless joy</h3>
+            <p>The kind of unguarded, breathless laughter that leaves your cheeks warm and makes every room brighter.</p>
+          </article>
+          <article class="wish-card glass reveal">
+            <span class="wish-no">III</span>
+            <h3>Softness &amp; strength</h3>
+            <p>Keeping every drop of your tenderness while stepping boldly into every dream your heart has whispered.</p>
+          </article>
+          <article class="wish-card glass reveal">
+            <span class="wish-no">IV</span>
+            <h3>Deeply loved</h3>
+            <p>Never once having to wonder if you are cherished, adored, or chosen — because with me, you always are.</p>
+          </article>
+        </div>
+        <p class="wish-foot script reveal">may this new chapter hold you so gently, sweetheart ♡</p>
+      </section>
+
+      <!-- About her -->
+      <section class="about section" id="about" data-mood="1">
+        <div class="section-index reveal">01 <span>— THE BIRTHDAY GIRL</span></div>
+        <div class="about-grid">
+          <div class="about-head reveal">
+            <p class="eyebrow">CHAPTER ONE · ON SIVE XALABILE</p>
+            <h2>Sweet, radiant,<br><em>unforgettable.</em></h2>
+            <p class="script">and completely, utterly mine to adore ♡</p>
+          </div>
+          <div class="about-copy reveal">
+            <p class="dropcap">Some people arrive quietly and somehow become the warmest memory in every single day that follows. Tonight is a love letter to the beauty, grace, and tenderness of you.</p>
+            <p>Soft without ever losing your fire. Stunning without even trying. The kind of soul that turns simple late-night conversations into the favourite part of my entire week.</p>
+          </div>
+        </div>
+
+        <div class="index-wrap">
+          <ol class="sive-index reveal" aria-label="The Sive index">
+            <li><span>01</span>Breathtaking</li>
+            <li><span>02</span>Sweet beyond words</li>
+            <li><span>03</span>Soft &amp; brilliant</li>
+            <li><span>04</span>Deeply adored</li>
+            <li><span>05</span>Effortlessly graceful</li>
+            <li><span>06</span>A little mischievous</li>
+            <li class="hot"><span>07</span>Completely, madly irresistible</li>
+          </ol>
+
+          <article class="ticket reveal" aria-label="Love promise ticket">
+            <div class="ticket-main">
+              <p class="eyebrow">OFFICIAL LOVE PROMISE · FOR SIVE</p>
+              <h3>Forever Date</h3>
+              <p class="ticket-sub">One unhurried evening held tight in my arms.</p>
+              <dl>
+                <div><dt>For</dt><dd>Sive Xalabile, my sweetest love</dd></div>
+                <div><dt>From</dt><dd>Your sweet, sensational lover, Aya</dd></div>
+                <div><dt>Status</dt><dd>Written · sealed · waiting for us</dd></div>
+              </dl>
+            </div>
+            <div class="ticket-stub">
+              <svg><use href="#i-heart"/></svg>
+              <span>ADMIT<br>TWO<br>HEARTS</span>
+            </div>
+            <span class="ticket-stamp">SEALED</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- 02 · Little things I adore -->
+      <section class="adore section" id="adore" data-mood="1">
+        <div class="section-index reveal">02 <span>— LITTLE THINGS I ADORE ABOUT YOU</span></div>
+        <div class="section-head reveal">
+          <p class="eyebrow">THERE IS SOMETHING ABOUT YOU&hellip;</p>
+          <h2>Little things<br><em>I adore.</em></h2>
+          <p>Not nearly a complete list — I plan on spending a very long time collecting more.</p>
+        </div>
+
+        <div class="adore-stack">
+          <article class="adore-card reveal"><span class="adore-no">01</span><h3>Your smile</h3><p>The unguarded one that reaches your eyes before you even realise you're doing it. It genuinely melts me every single time.</p><span class="adore-tag">my weakness</span></article>
+          <article class="adore-card reveal"><span class="adore-no">02</span><h3>Your voice</h3><p>Soft, soothing, and impossibly easy to get lost inside. Just hearing you say my name shifts the whole mood of my day.</p><span class="adore-tag">pure warmth</span></article>
+          <blockquote class="whisper reveal"><p>&ldquo;I hope you never underestimate how extraordinary you are — or how effortlessly you stay on my mind.&rdquo;</p></blockquote>
+          <article class="adore-card reveal"><span class="adore-no">03</span><h3>Your heart</h3><p>So tender, so sincere, so rare. The way you feel deeply and care with intention makes me admire you more than words can hold.</p><span class="adore-tag">your soul</span></article>
+          <article class="adore-card reveal"><span class="adore-no">04</span><h3>Your beauty</h3><p>Timeless, captivating, almost unreal. The kind of beauty that belongs in oil paintings, candlelight, and every daydream I have.</p><span class="adore-tag">stunning</span></article>
+          <blockquote class="whisper reveal"><p>&ldquo;If you could see yourself through my eyes for just one minute, you would never doubt how loved you are.&rdquo;</p></blockquote>
+          <article class="adore-card reveal"><span class="adore-no">05</span><h3>Your laughter</h3><p>The sweetest noise I know. Whenever I'm smiling at my phone like a fool, it's always because of you.</p><span class="adore-tag">my favourite sound</span></article>
+          <article class="adore-card reveal"><span class="adore-no">06</span><h3>Simply being you</h3><p>No performance, no mask, no changing a single thing. Just Sive Xalabile — the exact person my heart chose to adore.</p><span class="adore-tag">everything</span></article>
+          <blockquote class="whisper reveal"><p>&ldquo;You make even the quietest, most ordinary moments feel like scenes worth keeping forever.&rdquo;</p></blockquote>
+        </div>
+        <p class="mood-line centered reveal">Blush pink <i>·</i> Rose gold <i>·</i> Warm light <i>·</i> Devotion</p>
+      </section>
+
+      <!-- 03 · Portraits & Photographs -->
+      <section class="section" id="portraits" data-mood="1">
+        <div class="section-index reveal">03 <span>— PORTRAITS OF MY LOVE</span></div>
+        <div class="section-head reveal">
+          <p class="eyebrow">A GALLERY RESERVED FOR SIVE</p>
+          <h2>Timeless,<br><em>in every frame.</em></h2>
+          <p>Two painted masterpieces and every cherished photograph I keep close. Tap any portrait or photo to view it full screen.</p>
+        </div>
+
+        <div class="portrait-duo" id="portraitDuo"></div>
+
+        <div class="reel-head reveal">
+          <p class="eyebrow">PHOTOGRAPHS &amp; KEEPSAKES</p>
+          <p class="reel-count">15 frames · swipe to wander →</p>
+        </div>
+        <div class="reel-wrap">
+          <div class="photo-reel" id="photoReel" aria-label="Sive photo gallery"></div>
+        </div>
+      </section>
+
+      <!-- Postcards -->
+      <section class="postcards section" id="postcards" data-mood="2">
+        <div class="section-head centered reveal">
+          <p class="eyebrow">POSTCARDS, POSTMARKED FOR YOU</p>
+          <h2>A few sweet words<br><em>to keep.</em></h2>
+          <p>Tap a postcard. There's a love note written on the other side.</p>
+        </div>
+        <div class="postcard-grid">
+          <button class="postcard reveal" type="button" aria-pressed="false" aria-label="Postcard one, tap to flip">
+            <span class="pc-face pc-front">
+              <span class="pc-stamp"><svg><use href="#i-heart"/></svg><small>LOVE</small></span>
+              <span class="pc-postmark">FROM AYA · WITH ALL MY HEART</span>
+              <small class="pc-no">POSTCARD Nº 01</small>
+              <b>Happy Birthday,<br>my sweetheart.</b>
+              <span class="pc-hint">tap to turn over</span>
+            </span>
+            <span class="pc-face pc-back"><span class="pc-lines">May this year hold you softly, kiss your forehead in quiet mornings, and love you back just as deeply as you deserve. ♡</span><span class="pc-sign">— Your Aya</span></span>
+          </button>
+          <button class="postcard reveal" type="button" aria-pressed="false" aria-label="Postcard two, tap to flip">
+            <span class="pc-face pc-front">
+              <span class="pc-stamp"><svg><use href="#i-spark"/></svg><small>MINE</small></span>
+              <span class="pc-postmark">SEALED · WITH AFFECTION</span>
+              <small class="pc-no">POSTCARD Nº 02</small>
+              <b>I miss you<br>so deeply.</b>
+              <span class="pc-hint">tap to turn over</span>
+            </span>
+            <span class="pc-face pc-back"><span class="pc-lines">There isn't a quiet hour that passes without me wishing I could reach over, pull you tight into my chest, and kiss you slow.</span><span class="pc-sign">— Your Aya</span></span>
+          </button>
+          <button class="postcard reveal" type="button" aria-pressed="false" aria-label="Postcard three, tap to flip">
+            <span class="pc-face pc-front">
+              <span class="pc-stamp"><svg><use href="#i-moon"/></svg><small>ALWAYS</small></span>
+              <span class="pc-postmark">LATE NIGHT · THOUGHTS</span>
+              <small class="pc-no">POSTCARD Nº 03</small>
+              <b>My favourite<br>daydream.</b>
+              <span class="pc-hint">tap to turn over</span>
+            </span>
+            <span class="pc-face pc-back"><span class="pc-lines">You're the first name my heart thinks of when something lovely happens, and the sweetest calm right before I close my eyes.</span><span class="pc-sign">— Your Aya</span></span>
+          </button>
+          <button class="postcard reveal" type="button" aria-pressed="false" aria-label="Postcard four, tap to flip">
+            <span class="pc-face pc-front">
+              <span class="pc-stamp"><svg><use href="#i-heart"/></svg><small>OH YES</small></span>
+              <span class="pc-postmark">UNDENIABLE · FACTS ONLY</span>
+              <small class="pc-no">POSTCARD Nº 04</small>
+              <b>Sensational,<br>gorgeous, divine.</b>
+              <span class="pc-hint">tap to turn over</span>
+            </span>
+            <span class="pc-face pc-back"><span class="pc-lines">No further notes needed. This postcard exists strictly to remind you how insanely breathtaking you are. Happy Birthday, gorgeous. ♡</span><span class="pc-sign">— Your Aya</span></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 04 · A collection of moments -->
+      <section class="moments section" id="moments" data-mood="2">
+        <div class="section-index reveal">04 <span>— A COLLECTION OF MOMENTS</span></div>
+        <div class="section-head reveal">
+          <p class="eyebrow">LITTLE FILMS THAT FELT LIKE YOU</p>
+          <h2>A collection<br><em>of moments.</em></h2>
+          <p>Every clip here made me think of your smile, your warmth, or the moments I long to share right beside you. Tap any one to watch it big.</p>
+        </div>
+        <div class="moments-flow" id="momentsFlow"></div>
+
+        <div class="reel-head reveal">
+          <p class="eyebrow">THE WHOLE REEL</p>
+          <p class="reel-count" id="reelCount"></p>
+        </div>
+        <div class="reel-wrap">
+          <button class="reel-nav prev" id="reelPrev" type="button" aria-label="Scroll reel back"><svg><use href="#i-left"/></svg></button>
+          <div class="reel" id="reel" tabindex="0" aria-label="Clip reel"></div>
+          <button class="reel-nav next" id="reelNext" type="button" aria-label="Scroll reel forward"><svg><use href="#i-right"/></svg></button>
+        </div>
+      </section>
+
+      <!-- 05 · Somewhere between admiration and affection -->
+      <section class="us section" id="us" data-mood="3">
+        <div class="section-index reveal">05 <span>— SOMEWHERE BETWEEN ADMIRATION AND AFFECTION</span></div>
+        <div class="us-inner">
+          <p class="eyebrow reveal">AND THEN&hellip;</p>
+          <h2 class="us-title reveal">And then<br><em>there's you.</em></h2>
+          <div class="us-lines">
+            <p class="us-line reveal">I don't think I tell you nearly enough just how deeply I adore you, Sive.</p>
+            <p class="us-line reveal">Not in some fleeting, ordinary way — with my whole chest, every single day.</p>
+            <p class="us-line reveal">Your laugh. Your softness. The way my heart completely settles when you're near.</p>
+            <p class="us-line big reveal">I am so genuinely, hopelessly <em>in love with you, Sive Xalabile.</em></p>
+            <p class="us-line reveal">And it is the sweetest, warmest feeling I have ever known.</p>
+          </div>
+          <blockquote class="whisper large reveal"><p>&ldquo;Every single version of my favourite future has your hand resting in mine.&rdquo;</p></blockquote>
+          <p class="mood-line centered reveal">Dusty rose <i>·</i> Soft champagne <i>·</i> Petals <i>·</i> Devotion</p>
+        </div>
+      </section>
+
+      <!-- 06 · The letter -->
+      <section class="letter section" id="letter" data-mood="4">
+        <div class="section-index reveal">06 <span>— FROM MY HEART, TO YOURS</span></div>
+        <div class="letter-layout">
+          <div class="letter-intro reveal">
+            <p class="eyebrow">A LETTER, FOLDED JUST FOR YOU</p>
+            <h2>All my love,<br><em>sealed in wax.</em></h2>
+            <p>One quiet envelope filled with everything I wish I could whisper directly against your ear.</p>
+            <span class="script">whenever you're ready, sweetheart ♡</span>
+          </div>
+          <div class="envelope-wrap reveal">
+            <button class="envelope" id="envelope" type="button" aria-label="Break the seal and open the letter" aria-expanded="false">
+              <span class="env-back"></span>
+              <span class="env-card"><span>For Sive Xalabile,</span><small>happy birthday, my love</small></span>
+              <span class="env-front"></span>
+              <span class="env-flap"></span>
+              <span class="seal"><span class="seal-half l">S</span><span class="seal-half r">S</span></span>
+            </button>
+            <p class="env-hint">tap the wax seal to break it</p>
+          </div>
+        </div>
+
+        <article class="letter-paper" id="letterPaper" aria-hidden="true">
+          <p class="letter-date">FOR SIVE XALABILE · WITH ALL MY LOVE</p>
+          <h3 class="letter-greet">My dearest Sive,</h3>
+          <p>Happy birthday, my beautiful, breathtaking sweetheart. 🤍</p>
+          <p>I have been searching for words sweet enough to carry what I feel for you, and honestly, a screen still feels far too small to hold it all. You are the softest, brightest, most unforgettable part of my world, and I am endlessly grateful that I get to love you and watch you glow.</p>
+          <p>May this new chapter wrap itself around you gently. May it bring you quiet mornings, loud laughter, dreams answered faster than you imagined, and the unshakable certainty that you are deeply adored — never having to earn it, never having to shrink for anyone.</p>
+          <p class="letter-orn" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</p>
+          <p>What I love most isn't just how impossibly gorgeous you are — though God knows you steal my breath every single time I see you. It is who you are underneath it all. Your mind, your tenderness, your humour, the warmth you give without even trying, the way you make ordinary hours feel like pure magic.</p>
+          <p>I miss you more often than you know. I catch myself wishing I could reach straight through the distance, pull you tight against me, breathe you in, kiss your forehead, look into your eyes, and just stay there with nowhere else to be.</p>
+          <p>I dream about the simple things with you: tangled hands on slow walks, whispered conversations stretching way too late, laughing over absolutely nothing, quiet evenings side by side with soft music playing low, and exploring new places just so I can watch your smile light them up.</p>
+          <p>Every day that we grow closer feels like a gift I don't take for granted for even a second. Thank you for letting me love you. Thank you for being so wonderfully, effortlessly yourself.</p>
+          <p>If I could give you one thing on your birthday, it would be the chance to see yourself through my eyes for just a moment. Then you would finally see how extraordinary, precious, radiant, and deeply loved you truly are.</p>
+          <p>Happy Birthday, my love. Here's to every laugh, every hug, every soft moment, and every chapter still waiting for us. ❤️</p>
+          <p class="letter-sign">Forever yours,<br><span>Your sweet, sensational lover, Aya</span> 🤍</p>
+          <p class="letter-ps">P.S. Save me the biggest, longest hug. I'm collecting interest on every single day I miss you.</p>
+        </article>
+
+        <div class="someday" id="someday">
+          <blockquote class="whisper reveal"><p>&ldquo;I can't wait to hold you close and tell you every word of this without a screen between us.&rdquo;</p></blockquote>
+          <div class="someday-card glass reveal">
+            <p class="eyebrow">THE SOMEDAY LIST</p>
+            <h3>Things I can't wait to do <em>with you.</em></h3>
+            <p class="someday-sub">Tap every one you're saying yes to, sweetheart.</p>
+            <ul class="someday-list" id="somedayList">
+              <li><button type="button" aria-pressed="false"><span class="sd-box"><svg><use href="#i-heart"/></svg></span>Holding you close for way too long</button></li>
+              <li><button type="button" aria-pressed="false"><span class="sd-box"><svg><use href="#i-heart"/></svg></span>Watching golden sunsets side by side</button></li>
+              <li><button type="button" aria-pressed="false"><span class="sd-box"><svg><use href="#i-heart"/></svg></span>Late conversations until we fall asleep</button></li>
+              <li><button type="button" aria-pressed="false"><span class="sd-box"><svg><use href="#i-heart"/></svg></span>Laughing over absolutely nothing</button></li>
+              <li><button type="button" aria-pressed="false"><span class="sd-box"><svg><use href="#i-heart"/></svg></span>Exploring new places hand in hand</button></li>
+              <li><button type="button" aria-pressed="false"><span class="sd-box"><svg><use href="#i-heart"/></svg></span>Making memories that belong only to us</button></li>
+            </ul>
+            <p class="someday-msg" id="somedayMsg" aria-live="polite">Every single one is waiting for us.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cake -->
+      <section class="cake-section section" id="cake" data-mood="4">
+        <div class="section-head centered reveal">
+          <p class="eyebrow">THE SWEETEST PART</p>
+          <h2>Close your eyes,<br><em>make a wish.</em></h2>
+          <p>Tap the candles to blow them out, or blow softly on your mic.</p>
+        </div>
+        <div class="cake-scene reveal">
+          <div class="candles" id="candles"></div>
+          <div class="cake">
+            <div class="cake-tier top"><span class="drip"></span></div>
+            <div class="cake-tier bottom"><span class="cake-word">Happy Birthday</span><span class="pearls"></span></div>
+          </div>
+          <div class="cake-plate"></div>
+        </div>
+        <div class="cake-actions">
+          <button class="btn btn-primary" id="blowAll" type="button">Blow them all out <svg><use href="#i-spark"/></svg></button>
+          <button class="btn btn-ghost" id="micBlow" type="button"><svg><use href="#i-mic"/></svg> Use my mic</button>
+        </div>
+        <p class="cake-msg" id="cakeMsg" aria-live="polite">Close your eyes. Think of everything beautiful you deserve.</p>
+      </section>
+
+      <!-- Finale -->
+      <section class="finale section" id="finale" data-mood="4">
+        <div class="moon small" aria-hidden="true"><span></span></div>
+        <div class="finale-stars" aria-hidden="true">✧ &nbsp; ✦ &nbsp; ✧</div>
+        <p class="eyebrow reveal">AND BEFORE YOU GO&hellip;</p>
+        <h2 class="reveal">The world is lovelier<br><em>with you in it.</em></h2>
+        <p class="finale-script reveal">Happy Birthday, Sive Xalabile.</p>
+        <p class="finale-copy reveal">May every day ahead bring you the warmth, softness, and joy you pour into my heart just by existing. Forever yours — your sweet, sensational lover, Aya.</p>
+        <div class="finale-mark" aria-hidden="true">S<span>♡</span>A</div>
+        <a class="text-link" href="#top">Back to the beginning <svg><use href="#i-chev"/></svg></a>
+      </section>
+    </main>
+
+    <footer class="footer"><span>MADE WITH ALL MY LOVE, JUST FOR YOU</span><span>FOR SIVE XALABILE · FROM YOUR SWEET, SENSATIONAL LOVER, AYA</span></footer>
+  </div>
+
+  <!-- Now playing toast -->
+  <div class="toast glass" id="toast" role="status" aria-live="polite">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="toast-meta"><small>NOW PLAYING</small><b id="toastTitle">—</b><span id="toastArtist">—</span></span>
+  </div>
+
+  <!-- Floating mini-player dock -->
+  <aside class="dock glass" id="dock" aria-label="Music player">
+    <div class="dock-panel" id="dockPanel" hidden>
+      <div class="dock-progress">
+        <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
+        <div class="dock-times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+      </div>
+      <div class="dock-panel-head">
+        <span class="eyebrow">THE SOUNDTRACK · <span id="trackCount">0</span> SONGS</span>
+        <button class="icon-btn mode" id="shuffleBtn" type="button" aria-pressed="true" aria-label="Shuffle"><svg><use href="#i-shuffle"/></svg></button>
+      </div>
+      <ol class="tracklist" id="tracklist"></ol>
+    </div>
+    <div class="dock-bar">
+      <span class="dock-disc" id="dockDisc" aria-hidden="true"><span>S</span></span>
+      <span class="dock-meta">
+        <b id="dockTitle">The soundtrack</b>
+        <span id="dockArtist">Happy Birthday · for Sive</span>
+        <span class="dock-line"><span id="dockLine"></span></span>
+      </span>
+      <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous song"><svg><use href="#i-prev"/></svg></button>
+      <button class="icon-btn play" id="playBtn" type="button" aria-label="Play"><svg><use href="#i-play" id="playIcon"/></svg></button>
+      <button class="icon-btn" id="nextBtn" type="button" aria-label="Next song"><svg><use href="#i-next"/></svg></button>
+      <button class="icon-btn expand" id="expandBtn" type="button" aria-label="Open playlist" aria-expanded="false"><svg><use href="#i-chev"/></svg></button>
+    </div>
+  </aside>
+
+  <!-- Dual-mode Lightbox (videos & photos!) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media viewer" aria-hidden="true">
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous"><svg><use href="#i-left"/></svg></button>
+    <div class="lb-stage" id="lbStage">
+      <video id="lbVideo" playsinline loop preload="metadata"></video>
+      <img id="lbImg" alt="" hidden>
+    </div>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+    <div class="lb-bar">
+      <span id="lbCount">01 / 01</span>
+      <button class="lb-sound" id="lbSound" type="button" aria-pressed="false"><svg><use href="#i-mute" id="lbSoundIcon"/></svg><span>Sound off</span></button>
+    </div>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="app.js" defer></script>
+</body>
+</html>
